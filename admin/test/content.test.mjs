@@ -115,19 +115,19 @@ ok('model: no empty text field', Object.entries(model.text).every(([, v]) =>
 /* ---------- 3. A real edit changes only what it should ---------- */
 
 {
-  const res = applyChanges(files, { text: { 'home.hero.sub': 'A brand new intro line.' } });
+  const replacement = 'A brand new intro line.';
+  const res = applyChanges(files, { text: { 'home.hero.sub': replacement } });
   eq('edit: only index.html changed', res.changed.join(','), 'index.html');
 
   const before = files['index.html'];
   const after = res.files['index.html'];
-  ok('edit: new text present', after.includes('A brand new intro line.'));
-  ok('edit: old text gone', !after.includes('One craftsman. Twenty years of precision'));
-
-  // Length delta must equal exactly the text delta — nothing else moved.
-  const expected = before.length
-    - 'One craftsman. Twenty years of precision joinery, bespoke kitchens, and fitted furniture &mdash; made to measure for your home.'.length
-    + 'A brand new intro line.'.length;
-  eq('edit: byte delta is exactly the edit', after.length, expected);
+  // The intro is owner-editable. Verify the exact replacement, whatever the live copy is.
+  const intros = locateAll(before, { cls: 'hero-sub' });
+  eq('edit: one hero intro', intros.length, 1);
+  eq('edit: intro replaced', readPath(after, [{ cls: 'hero-sub' }]), replacement);
+  const expected = before.slice(0, intros[0].innerStart) + replacement
+    + before.slice(intros[0].innerEnd);
+  ok('edit: all bytes outside the intro are unchanged', after === expected);
 }
 {
   // Adding a gallery tile must leave the rest of the page alone.
