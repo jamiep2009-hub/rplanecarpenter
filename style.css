@@ -209,14 +209,17 @@ section{padding:clamp(72px,9vw,120px) 0}
   .hero-quote { padding: .85rem 1.2rem; gap: .75rem; }
 }
 @media (max-width: 820px) {
-  .hero { grid-template-columns: 1fr; min-height: 0; }
+  /* Let the photo fill the space below the copy, even as the text reflows. */
+  .hero { grid-template-columns: 1fr; grid-template-rows: auto 1fr; min-height: min(100svh, 68rem); }
   .home-page { --home-gutter: 6vw; }
   .hero-copy { padding: 6.5rem var(--home-gutter) 1.25rem; }
   .hero-h1 { font-size: clamp(2.625rem, 13.4vw, 4.75rem); }
   .hero-sub { line-height: 1.55; }
   .hero-proof { padding-top: .5rem; margin-top: 1.25rem; }
-  .hero-work { min-height: clamp(18rem, 42svh, 32rem); padding-right: 6rem; }
-  .hero-project::after { background: linear-gradient(0deg, rgba(14,11,8,.88), transparent 45%); }
+  .hero-work { min-height: max(11rem, 40vw); padding-right: 6rem; }
+  .hero-project::after {
+    background: linear-gradient(0deg, rgba(14,11,8,.88), rgba(14,11,8,.6) 4rem, transparent max(45%, 8rem));
+  }
   .hero-controls:not([hidden]) { gap: .4rem; }
   .hero-controls button { width: 44px; height: 44px; }
 }
@@ -239,8 +242,8 @@ section{padding:clamp(72px,9vw,120px) 0}
   .hero-work { --inset: 5vw; gap: .5rem; }
   .hero-project figcaption { font-size: 1.125rem; }
 }
-@media (max-width: 480px) and (max-height: 640px) {
-  .hero-copy { padding-top: 4.75rem; }
+@media (max-width: 480px) and (max-height: 700px) {
+  .hero-copy { padding-top: 5rem; }
   .hero-h1 { margin: .75rem 0; }
   .hero-sub { font-size: .875rem; line-height: 1.45; }
   .hero-btns { margin-top: .875rem; }
