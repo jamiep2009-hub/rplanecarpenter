@@ -17,8 +17,10 @@
   if (!nav || !drawer) return;
 
   // ── Scroll condense ──
+  // The transparent home header needs a backdrop before text scrolls under it.
+  var condenseAt = document.body.classList.contains('home-page') ? 8 : 60;
   function onScroll () {
-    nav.classList.toggle('scrolled', window.scrollY > 60);
+    nav.classList.toggle('scrolled', window.scrollY > condenseAt);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
